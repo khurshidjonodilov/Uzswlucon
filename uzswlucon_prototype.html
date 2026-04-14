@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UzSWLUCON — Прототип</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F2F4F8;
+  --white: #FFFFFF;
+  --sidebar-bg: #1A237E;
+  --sidebar-active: #283593;
+  --blue: #3949AB;
+  --blue2: #5C6BC0;
+  --blue-lt: #E8EAF6;
+  --blue-mid: #C5CAE9;
+  --accent: #FF6B35;
+  --accent-lt: #FFF3EE;
+  --green: #00897B;
+  --green-lt: #E0F2F1;
+  --red: #E53935;
+  --red-lt: #FFEBEE;
+  --amber: #F57C00;
+  --amber-lt: #FFF8E1;
+  --text: #1A1A2E;
+  --text2: #374151;
+  --text3: #6B7280;
+  --text4: #9CA3AF;
+  --border: #E5E7EB;
+  --border2: #D1D5DB;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow2: 0 4px 24px rgba(0,0,0,0.12);
+  --font: 'Nunito', sans-serif;
+  --font2: 'Nunito Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: var(--font2); background: var(--bg); color: var(--text); font-size: 14px; }
+
+/* ── AUTH SCREENS ── */
+.auth-wrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1A237E 0%, #283593 40%, #3949AB 100%);
+  padding: 20px;
+}
+.auth-card {
+  background: var(--white); border-radius: 20px; padding: 40px;
+  width: 100%; max-width: 440px; box-shadow: var(--shadow2);
+}
+.auth-logo { text-align: center; margin-bottom: 28px; }
+.auth-logo-mark {
+  width: 56px; height: 56px; background: var(--blue);
+  border-radius: 14px; display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font); font-size: 20px; font-weight: 900; color: #fff;
+  margin-bottom: 10px;
+}
+.auth-logo-name { font-family: var(--font); font-size: 22px; font-weight: 800; color: var(--text); }
+.auth-logo-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.auth-title { font-family: var(--font); font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.auth-sub { font-size: 13px; color: var(--text3); margin-bottom: 24px; }
+.auth-tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 24px; }
+.auth-tab {
+  flex: 1; text-align: center; padding: 10px; font-weight: 600; font-size: 13px;
+  color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent;
+  margin-bottom: -2px; transition: all .2s;
+}
+.auth-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.form-group { margin-bottom: 16px; }
+.form-label { font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px; display: block; }
+.form-input {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+  border-radius: 10px; font-family: var(--font2); font-size: 14px;
+  color: var(--text); background: var(--bg); outline: none; transition: border-color .2s;
+}
+.form-input:focus { border-color: var(--blue); background: #fff; }
+.form-input::placeholder { color: var(--text4); }
+.btn-primary {
+  width: 100%; padding: 13px; background: var(--blue); color: #fff;
+  border: none; border-radius: 12px; font-family: var(--font); font-size: 15px;
+  font-weight: 700; cursor: pointer; transition: all .2s; margin-top: 4px;
+}
+.btn-primary:hover { background: #303F9F; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(57,73,171,.35); }
+.btn-google {
+  width: 100%; padding: 11px; background: var(--white); color: var(--text);
+  border: 1.5px solid var(--border); border-radius: 12px; font-family: var(--font2);
+  font-size: 14px; font-weight: 600; cursor: pointer; display: flex;
+  align-items: center; justify-content: center; gap: 10px; margin-top: 12px; transition: all .2s;
+}
+.btn-google:hover { border-color: var(--blue); background: var(--blue-lt); }
+.auth-divider { display: flex; align-items: center; gap: 10px; margin: 16px 0; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.auth-divider span { font-size: 12px; color: var(--text4); }
+.auth-link { text-align: center; font-size: 13px; color: var(--text3); margin-top: 16px; }
+.auth-link a { color: var(--blue); font-weight: 600; cursor: pointer; text-decoration: none; }
+
+/* ── APP LAYOUT ── */
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* Sidebar */
+.sidebar {
+  width: 240px; background: var(--sidebar-bg); flex-shrink: 0;
+  display: flex; flex-direction: column; height: 100vh; overflow-y: auto;
+}
+.sidebar-header { padding: 20px 16px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.sidebar-logo { display: flex; align-items: center; gap: 10px; }
+.sidebar-logo-mark {
+  width: 36px; height: 36px; background: rgba(255,255,255,0.15);
+  border-radius: 9px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font); font-size: 14px; font-weight: 900; color: #fff;
+}
+.sidebar-logo-text { font-family: var(--font); font-size: 15px; font-weight: 800; color: #fff; }
+.sidebar-logo-sub { font-size: 10px; color: rgba(255,255,255,0.45); }
+
+.sidebar-user { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; }
+.user-avatar {
+  width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font); font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0;
+  overflow: hidden;
+}
+.user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.user-name { font-size: 13px; font-weight: 700; color: #fff; }
+.user-role { font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 1px; }
+
+.sidebar-nav { flex: 1; padding: 10px 8px; }
+.nav-section-label { font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.3); padding: 12px 10px 6px; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+  border-radius: 10px; cursor: pointer; transition: all .15s;
+  color: rgba(255,255,255,0.65); font-size: 13px; font-weight: 600;
+  margin-bottom: 2px; position: relative;
+}
+.nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.nav-item.active { background: rgba(255,255,255,0.15); color: #fff; }
+.nav-item.active::before { content:''; position:absolute; left:0; top:50%; transform:translateY(-50%); width:3px; height:20px; background:#fff; border-radius:0 3px 3px 0; }
+.nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+.nav-badge { margin-left: auto; background: var(--accent); color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 10px; }
+.nav-sub { padding-left: 28px; }
+
+.sidebar-bottom { padding: 12px 8px; border-top: 1px solid rgba(255,255,255,0.08); }
+
+/* Main content */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.topbar {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 0 24px; height: 56px; display: flex; align-items: center; gap: 16px;
+  flex-shrink: 0;
+}
+.topbar-title { font-family: var(--font); font-size: 18px; font-weight: 800; color: var(--text); }
+.topbar-search {
+  flex: 1; max-width: 360px; display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 7px 12px;
+}
+.topbar-search input { border: none; background: transparent; font-family: var(--font2); font-size: 13px; color: var(--text); outline: none; flex: 1; }
+.topbar-search input::placeholder { color: var(--text4); }
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.topbar-btn {
+  width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--white); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px; transition: all .2s; position: relative;
+}
+.topbar-btn:hover { background: var(--blue-lt); border-color: var(--blue); }
+.notif-dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; border: 2px solid #fff; }
+
+.content { flex: 1; overflow-y: auto; padding: 24px; }
+
+/* ── SCREENS (hidden by default) ── */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ── FEED ── */
+.feed-layout { display: grid; grid-template-columns: 1fr 320px; gap: 20px; max-width: 1100px; }
+.post-card {
+  background: var(--white); border-radius: 14px; padding: 18px;
+  box-shadow: var(--shadow); margin-bottom: 14px;
+}
+.post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.post-avatar {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font); font-weight: 700; color: #fff; font-size: 14px;
+}
+.post-author-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.post-meta { font-size: 11px; color: var(--text4); margin-top: 1px; }
+.post-more { margin-left: auto; cursor: pointer; color: var(--text4); font-size: 18px; }
+.post-text { font-size: 14px; color: var(--text2); line-height: 1.6; margin-bottom: 12px; }
+.post-image { width: 100%; border-radius: 10px; max-height: 300px; object-fit: cover; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 200px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); font-size: 13px; }
+.post-actions { display: flex; gap: 4px; border-top: 1px solid var(--border); padding-top: 10px; }
+.post-action {
+  display: flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 8px;
+  cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text3); transition: all .15s;
+}
+.post-action:hover { background: var(--bg); color: var(--blue); }
+.post-action.liked { color: var(--red); }
+.anon-badge {
+  background: var(--text); color: #fff; font-size: 9px; font-weight: 700;
+  padding: 2px 7px; border-radius: 5px; margin-left: 6px; letter-spacing: .04em;
+}
+
+/* Create post */
+.create-post {
+  background: var(--white); border-radius: 14px; padding: 16px;
+  box-shadow: var(--shadow); margin-bottom: 14px; display: flex; gap: 12px; align-items: flex-start;
+}
+.create-post-input {
+  flex: 1; background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 10px 14px; font-family: var(--font2); font-size: 13px; color: var(--text);
+  outline: none; resize: none; min-height: 44px;
+}
+.create-post-actions { display: flex; gap: 6px; margin-top: 10px; }
+.btn-sm {
+  padding: 6px 14px; border-radius: 8px; font-family: var(--font); font-size: 12px;
+  font-weight: 700; cursor: pointer; border: none; transition: all .15s;
+}
+.btn-sm.primary { background: var(--blue); color: #fff; }
+.btn-sm.ghost { background: var(--bg); color: var(--text3); border: 1.5px solid var(--border); }
+
+/* Sidebar widgets */
+.widget { background: var(--white); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+.widget-title { font-family: var(--font); font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 12px; }
+.widget-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.widget-item:last-child { border-bottom: none; }
+.widget-item-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.widget-item-meta { font-size: 11px; color: var(--text4); margin-top: 1px; }
+
+/* ── CHAT ── */
+.chat-layout { display: flex; height: calc(100vh - 56px); background: var(--white); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.chat-list { width: 300px; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
+.chat-list-header { padding: 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.chat-list-title { font-family: var(--font); font-size: 16px; font-weight: 800; color: var(--text); }
+.chat-list-search { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.chat-list-search input { width: 100%; padding: 8px 12px; background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px; font-family: var(--font2); font-size: 13px; outline: none; color: var(--text); }
+.chat-list-search input::placeholder { color: var(--text4); }
+.chat-items { overflow-y: auto; flex: 1; }
+.chat-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; transition: background .15s; }
+.chat-item:hover, .chat-item.active { background: var(--blue-lt); }
+.chat-item-ava { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font); font-size: 16px; font-weight: 700; color: #fff; }
+.chat-item-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.chat-item-last { font-size: 11px; color: var(--text4); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+.chat-item-meta { margin-left: auto; text-align: right; flex-shrink: 0; }
+.chat-item-time { font-size: 10px; color: var(--text4); }
+.chat-item-unread { background: var(--blue); color: #fff; font-size: 9px; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 4px; margin-left: auto; }
+
+.chat-main { flex: 1; display: flex; flex-direction: column; }
+.chat-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+.chat-header-info .chat-header-name { font-family: var(--font); font-size: 15px; font-weight: 800; color: var(--text); }
+.chat-header-info .chat-header-status { font-size: 11px; color: var(--green); }
+.chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
+.msg { display: flex; gap: 8px; max-width: 70%; }
+.msg.out { align-self: flex-end; flex-direction: row-reverse; }
+.msg-ava { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
+.msg-bubble { padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.5; }
+.msg.in .msg-bubble { background: var(--white); color: var(--text); border-bottom-left-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.msg.out .msg-bubble { background: var(--blue); color: #fff; border-bottom-right-radius: 4px; }
+.msg-time { font-size: 10px; color: var(--text4); margin-top: 4px; text-align: right; }
+.msg.out .msg-time { color: rgba(255,255,255,0.65); }
+
+.chat-input-wrap { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; background: var(--white); }
+.chat-input {
+  flex: 1; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 20px;
+  font-family: var(--font2); font-size: 13px; outline: none; background: var(--bg);
+}
+.chat-input:focus { border-color: var(--blue); background: #fff; }
+.chat-send-btn {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--blue); border: none;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+
+/* ── EDUCATION ── */
+.edu-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.edu-tab {
+  padding: 8px 20px; border-radius: 10px; font-family: var(--font); font-size: 13px;
+  font-weight: 700; cursor: pointer; transition: all .15s;
+  border: 1.5px solid var(--border); background: var(--white); color: var(--text3);
+}
+.edu-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+.grades-table { background: var(--white); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.grades-table table { width: 100%; border-collapse: collapse; }
+.grades-table th { background: var(--blue-lt); padding: 12px 16px; text-align: left; font-family: var(--font); font-size: 12px; font-weight: 700; color: var(--blue); letter-spacing: .03em; }
+.grades-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text2); }
+.grades-table tr:last-child td { border-bottom: none; }
+.grades-table tr:hover td { background: var(--bg); }
+.grade-pill { display: inline-block; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 13px; }
+.grade-5 { background: var(--green-lt); color: var(--green); }
+.grade-4 { background: var(--blue-lt); color: var(--blue); }
+.grade-3 { background: var(--amber-lt); color: var(--amber); }
+.grade-2 { background: var(--red-lt); color: var(--red); }
+
+.attendance-item { background: var(--white); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 10px; display: flex; align-items: center; gap: 16px; }
+.att-bar-wrap { flex: 1; }
+.att-subject { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.att-bar-bg { height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+.att-bar-fill { height: 100%; border-radius: 4px; }
+.att-pct { font-family: var(--font); font-size: 18px; font-weight: 800; min-width: 52px; text-align: right; }
+
+.task-card { background: var(--white); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 12px; }
+.task-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+.task-subject { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .06em; }
+.task-title { font-family: var(--font); font-size: 16px; font-weight: 800; color: var(--text); margin: 4px 0; }
+.task-deadline { font-size: 12px; color: var(--text4); }
+.task-desc { font-size: 13px; color: var(--text3); line-height: 1.6; margin-bottom: 14px; }
+.task-status { padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.task-status.pending { background: var(--amber-lt); color: var(--amber); }
+.task-status.done { background: var(--green-lt); color: var(--green); }
+.task-status.new { background: var(--blue-lt); color: var(--blue); }
+
+/* ── PROFILE ── */
+.profile-header { background: var(--white); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 16px; display: flex; gap: 20px; align-items: flex-start; }
+.profile-ava { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue2)); display: flex; align-items: center; justify-content: center; font-family: var(--font); font-size: 28px; font-weight: 700; color: #fff; flex-shrink: 0; }
+.profile-name { font-family: var(--font); font-size: 22px; font-weight: 800; color: var(--text); }
+.profile-role { font-size: 13px; color: var(--blue); font-weight: 600; margin: 4px 0; }
+.profile-bio { font-size: 13px; color: var(--text3); }
+.profile-stats { display: flex; gap: 24px; margin-top: 14px; }
+.profile-stat { text-align: center; }
+.profile-stat-n { font-family: var(--font); font-size: 20px; font-weight: 800; color: var(--text); }
+.profile-stat-l { font-size: 11px; color: var(--text4); }
+.profile-edit-btn { margin-left: auto; padding: 8px 18px; border-radius: 9px; background: var(--blue-lt); color: var(--blue); border: 1.5px solid var(--blue-mid); font-family: var(--font); font-size: 13px; font-weight: 700; cursor: pointer; }
+.info-card { background: var(--white); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 14px; }
+.info-card-title { font-family: var(--font); font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 16px; }
+.info-row { display: flex; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.info-row:last-child { border-bottom: none; }
+.info-label { width: 180px; font-size: 12px; font-weight: 600; color: var(--text4); text-transform: uppercase; letter-spacing: .04em; flex-shrink: 0; }
+.info-value { font-size: 13px; color: var(--text); font-weight: 500; }
+
+/* ── NEWS ── */
+.news-card { background: var(--white); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 14px; display: flex; }
+.news-img { width: 160px; height: 120px; background: linear-gradient(135deg, #667eea, #764ba2); flex-shrink: 0; }
+.news-body { padding: 16px; flex: 1; }
+.news-cat { font-size: 10px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+.news-title { font-family: var(--font); font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 6px; line-height: 1.3; }
+.news-excerpt { font-size: 12px; color: var(--text3); line-height: 1.5; }
+.news-footer { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 11px; color: var(--text4); }
+
+/* ── FAB ── */
+.fab {
+  position: fixed; bottom: 28px; right: 28px; z-index: 50;
+  width: 52px; height: 52px; border-radius: 16px;
+  background: var(--blue); color: #fff; border: none; cursor: pointer;
+  font-size: 24px; box-shadow: 0 4px 20px rgba(57,73,171,.4);
+  display: flex; align-items: center; justify-content: center; transition: all .2s;
+}
+.fab:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(57,73,171,.5); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  display: none; align-items: center; justify-content: center; z-index: 200;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal { background: var(--white); border-radius: 18px; padding: 28px; width: 100%; max-width: 480px; box-shadow: var(--shadow2); }
+.modal-title { font-family: var(--font); font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.modal-sub { font-size: 13px; color: var(--text3); margin-bottom: 20px; }
+.modal-close { float: right; cursor: pointer; color: var(--text4); font-size: 20px; margin-top: -4px; }
+
+/* ── ANON ── */
+.anon-header { background: var(--text); border-radius: 14px; padding: 20px; margin-bottom: 16px; color: #fff; }
+.anon-title { font-family: var(--font); font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+.anon-sub { font-size: 13px; color: rgba(255,255,255,0.55); }
+
+/* ── CHANNELS/GROUPS ── */
+.channel-card { background: var(--white); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 10px; display: flex; align-items: center; gap: 14px; }
+.channel-ava { width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font); font-size: 18px; font-weight: 700; color: #fff; }
+.channel-name { font-family: var(--font); font-size: 15px; font-weight: 800; color: var(--text); }
+.channel-meta { font-size: 12px; color: var(--text4); margin-top: 2px; }
+.channel-btn { margin-left: auto; padding: 7px 16px; border-radius: 8px; font-family: var(--font); font-size: 12px; font-weight: 700; cursor: pointer; border: none; }
+.channel-btn.join { background: var(--blue-lt); color: var(--blue); }
+.channel-btn.joined { background: var(--bg); color: var(--text3); border: 1.5px solid var(--border); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* Animations */
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.screen.active { animation: fadeIn .25s ease; }
+</style>
+</head>
+<body>
+
+<!-- ══ AUTH: LOGIN ══ -->
+<div id="screen-auth" class="auth-wrap screen active">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-mark">UZ</div>
+      <div class="auth-logo-name">UzSWLUCON</div>
+      <div class="auth-logo-sub">Университетская платформа</div>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" onclick="authTab('login',this)">Вход</div>
+      <div class="auth-tab" onclick="authTab('register',this)">Регистрация</div>
+    </div>
+
+    <!-- Login form -->
+    <div id="auth-login">
+      <div class="form-group">
+        <label class="form-label">Номер телефона или Email</label>
+        <input class="form-input" type="text" placeholder="+998 XX XXX XX XX">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Пароль</label>
+        <input class="form-input" type="password" placeholder="Введите пароль">
+      </div>
+      <div style="text-align:right;margin-bottom:16px">
+        <a style="font-size:12px;color:var(--blue);font-weight:600;cursor:pointer" onclick="showModal('forgot')">Забыли пароль?</a>
+      </div>
+      <button class="btn-primary" onclick="goToApp()">Войти</button>
+      <div class="auth-divider"><span>или</span></div>
+      <button class="btn-google" onclick="goToApp()">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Войти через Google
+      </button>
+    </div>
+
+    <!-- Register form -->
+    <div id="auth-register" style="display:none">
+      <div class="form-group">
+        <label class="form-label">ФИО</label>
+        <input class="form-input" type="text" placeholder="Иванов Иван Иванович">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Номер телефона</label>
+        <input class="form-input" type="tel" placeholder="+998 XX XXX XX XX">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="email@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Пароль</label>
+        <input class="form-input" type="password" placeholder="Минимум 8 символов">
+      </div>
+      <button class="btn-primary" onclick="goToApp()">Зарегистрироваться</button>
+      <div class="auth-divider"><span>или</span></div>
+      <button class="btn-google" onclick="goToApp()">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Регистрация через Google
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="screen-app" class="screen" style="display:none">
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-mark">UZ</div>
+        <div>
+          <div class="sidebar-logo-text">UzSWLUCON</div>
+          <div class="sidebar-logo-sub">Платформа</div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" style="background:linear-gradient(135deg,#5C6BC0,#3949AB)">ХО</div>
+      <div>
+        <div class="user-name">Хуршид Одилов</div>
+        <div class="user-role">Администратор</div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Главное</div>
+      <div class="nav-item active" onclick="nav('feed',this)"><span class="nav-icon">🏠</span> Лента</div>
+      <div class="nav-item" onclick="nav('news',this)"><span class="nav-icon">📰</span> Новости</div>
+      <div class="nav-item" onclick="nav('posts',this)"><span class="nav-icon">📝</span> Посты</div>
+      <div class="nav-item" onclick="nav('anon',this)"><span class="nav-icon">🎭</span> Анонимно</div>
+
+      <div class="nav-section-label">Общение</div>
+      <div class="nav-item" onclick="nav('chats',this)"><span class="nav-icon">💬</span> Личные чаты <span class="nav-badge">3</span></div>
+      <div class="nav-item" onclick="nav('groups',this)"><span class="nav-icon">👥</span> Группы</div>
+      <div class="nav-item" onclick="nav('channels',this)"><span class="nav-icon">📢</span> Каналы</div>
+
+      <div class="nav-section-label">Образование</div>
+      <div class="nav-item" onclick="nav('edu',this)"><span class="nav-icon">🎓</span> Успеваемость</div>
+      <div class="nav-item" onclick="nav('attendance',this)"><span class="nav-icon">📊</span> Посещаемость</div>
+      <div class="nav-item" onclick="nav('tasks',this)"><span class="nav-icon">📋</span> Задания <span class="nav-badge">2</span></div>
+
+      <div class="nav-section-label">Аккаунт</div>
+      <div class="nav-item" onclick="nav('profile',this)"><span class="nav-icon">👤</span> Профиль</div>
+      <div class="nav-item" onclick="nav('support',this)"><span class="nav-icon">💌</span> Написать нам</div>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="nav-item" onclick="logout()" style="color:rgba(255,255,255,0.4)"><span class="nav-icon">🚪</span> Выйти</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Лента</div>
+      <div class="topbar-search">
+        <span style="color:var(--text4);font-size:14px">🔍</span>
+        <input type="text" placeholder="Поиск...">
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-btn" onclick="showModal('notif')">🔔<span class="notif-dot"></span></div>
+        <div class="topbar-btn" onclick="nav('profile',null)">⚙️</div>
+      </div>
+    </div>
+    <div class="content">
+
+      <!-- FEED -->
+      <div id="app-feed" class="screen active">
+        <div class="feed-layout">
+          <div>
+            <div class="create-post">
+              <div class="user-avatar" style="background:linear-gradient(135deg,#5C6BC0,#3949AB);width:38px;height:38px">ХО</div>
+              <div style="flex:1">
+                <textarea class="create-post-input" placeholder="Что у вас нового?"></textarea>
+                <div class="create-post-actions">
+                  <button class="btn-sm ghost">🖼 Фото</button>
+                  <button class="btn-sm ghost">🎥 Видео</button>
+                  <button class="btn-sm primary" style="margin-left:auto">Опубликовать</button>
+                </div>
+              </div>
+            </div>
+            <div class="post-card">
+              <div class="post-header">
+                <div class="post-avatar" style="background:linear-gradient(135deg,#FF6B35,#FF8E53)">АК</div>
+                <div>
+                  <div class="post-author-name">Алишер Каримов</div>
+                  <div class="post-meta">Преподаватель · 2 часа назад</div>
+                </div>
+                <div class="post-more">···</div>
+              </div>
+              <div class="post-text">Уважаемые студенты! Напоминаю, что завтра в 10:00 состоится открытая лекция по теме «Искусственный интеллект в образовании». Приглашаю всех желающих в аудиторию 301. 🎓</div>
+              <div class="post-actions">
+                <div class="post-action">👍 Нравится · 24</div>
+                <div class="post-action">💬 Комментарии · 8</div>
+                <div class="post-action">↗ Поделиться</div>
+              </div>
+            </div>
+            <div class="post-card">
+              <div class="post-header">
+                <div class="post-avatar" style="background:linear-gradient(135deg,#00897B,#26A69A)">МУ</div>
+                <div>
+                  <div class="post-author-name">Малика Усманова</div>
+                  <div class="post-meta">Студент · 5 часов назад</div>
+                </div>
+                <div class="post-more">···</div>
+              </div>
+              <div class="post-image">📸 Фотография</div>
+              <div class="post-text">Наша группа заняла первое место на студенческой олимпиаде по программированию! 🏆🎉 Спасибо всем за поддержку!</div>
+              <div class="post-actions">
+                <div class="post-action liked">❤️ Нравится · 67</div>
+                <div class="post-action">💬 Комментарии · 15</div>
+                <div class="post-action">↗ Поделиться</div>
+              </div>
+            </div>
+            <div class="post-card">
+              <div class="post-header">
+                <div class="post-avatar" style="background:#1A1A2E;font-size:16px">🎭</div>
+                <div>
+                  <div class="post-author-name">Аноним <span class="anon-badge">АНОНИМНО</span></div>
+                  <div class="post-meta">3 часа назад</div>
+                </div>
+              </div>
+              <div class="post-text">Когда наконец починят wi-fi в корпусе B? Уже третью неделю не работает нормально 😤</div>
+              <div class="post-actions">
+                <div class="post-action">👍 Нравится · 42</div>
+                <div class="post-action">💬 Комментарии · 23</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="widget">
+              <div class="widget-title">📢 Популярные каналы</div>
+              <div class="widget-item">
+                <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3949AB,#5C6BC0);display:flex;align-items:center;justify-content:center;font-size:16px">📚</div>
+                <div><div class="widget-item-name">Учебный отдел</div><div class="widget-item-meta">4 820 подписчиков</div></div>
+              </div>
+              <div class="widget-item">
+                <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#00897B,#26A69A);display:flex;align-items:center;justify-content:center;font-size:16px">🏃</div>
+                <div><div class="widget-item-name">Спортивный клуб</div><div class="widget-item-meta">1 240 подписчиков</div></div>
+              </div>
+              <div class="widget-item">
+                <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#FF6B35,#FF8E53);display:flex;align-items:center;justify-content:center;font-size:16px">🎨</div>
+                <div><div class="widget-item-name">Творческий центр</div><div class="widget-item-meta">890 подписчиков</div></div>
+              </div>
+            </div>
+            <div class="widget">
+              <div class="widget-title">📅 Ближайшие дедлайны</div>
+              <div class="widget-item">
+                <div><div class="widget-item-name">Лаб. работа №3</div><div class="widget-item-meta" style="color:var(--red)">Сегодня, 23:59</div></div>
+              </div>
+              <div class="widget-item">
+                <div><div class="widget-item-name">Курсовой проект</div><div class="widget-item-meta" style="color:var(--amber)">Завтра, 12:00</div></div>
+              </div>
+              <div class="widget-item">
+                <div><div class="widget-item-name">Реферат по истории</div><div class="widget-item-meta">25 апр, 10:00</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHATS -->
+      <div id="app-chats" class="screen">
+        <div class="chat-layout" style="height:calc(100vh - 104px);border-radius:14px;overflow:hidden">
+          <div class="chat-list">
+            <div class="chat-list-header">
+              <div class="chat-list-title">Сообщения</div>
+              <div style="width:30px;height:30px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;font-size:16px" onclick="showModal('newchat')">+</div>
+            </div>
+            <div class="chat-list-search"><input type="text" placeholder="Поиск по имени, номеру..."></div>
+            <div class="chat-items">
+              <div class="chat-item active">
+                <div class="chat-item-ava" style="background:linear-gradient(135deg,#3949AB,#5C6BC0)">АК</div>
+                <div style="flex:1;min-width:0">
+                  <div class="chat-item-name">Алишер Каримов</div>
+                  <div class="chat-item-last">Хорошо, увидимся завтра!</div>
+                </div>
+                <div class="chat-item-meta"><div class="chat-item-time">14:32</div><div class="chat-item-unread">2</div></div>
+              </div>
+              <div class="chat-item">
+                <div class="chat-item-ava" style="background:linear-gradient(135deg,#00897B,#26A69A)">МУ</div>
+                <div style="flex:1;min-width:0">
+                  <div class="chat-item-name">Малика Усманова</div>
+                  <div class="chat-item-last">Ты отправил задание?</div>
+                </div>
+                <div class="chat-item-meta"><div class="chat-item-time">11:20</div></div>
+              </div>
+              <div class="chat-item">
+                <div class="chat-item-ava" style="background:linear-gradient(135deg,#FF6B35,#FF8E53)">ДМ</div>
+                <div style="flex:1;min-width:0">
+                  <div class="chat-item-name">Дилноза Мирзаева</div>
+                  <div class="chat-item-last">Спасибо за помощь!</div>
+                </div>
+                <div class="chat-item-meta"><div class="chat-item-time">Вчера</div><div class="chat-item-unread">1</div></div>
+              </div>
+              <div class="chat-item">
+                <div class="chat-item-ava" style="background:linear-gradient(135deg,#7B1FA2,#9C27B0)">БА</div>
+                <div style="flex:1;min-width:0">
+                  <div class="chat-item-name">Бобур Алимов</div>
+                  <div class="chat-item-last">Встреча в 15:00</div>
+                </div>
+                <div class="chat-item-meta"><div class="chat-item-time">Пн</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-main">
+            <div class="chat-header">
+              <div class="chat-item-ava" style="background:linear-gradient(135deg,#3949AB,#5C6BC0);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:14px;font-weight:700;color:#fff">АК</div>
+              <div class="chat-header-info"><div class="chat-header-name">Алишер Каримов</div><div class="chat-header-status">● В сети</div></div>
+              <div style="margin-left:auto;display:flex;gap:8px">
+                <div class="topbar-btn">📞</div>
+                <div class="topbar-btn">🎥</div>
+                <div class="topbar-btn">⋯</div>
+              </div>
+            </div>
+            <div class="chat-messages">
+              <div class="msg in">
+                <div class="msg-ava" style="background:linear-gradient(135deg,#3949AB,#5C6BC0)">АК</div>
+                <div><div class="msg-bubble">Привет! Ты готов к лекции завтра?</div><div class="msg-time">14:20</div></div>
+              </div>
+              <div class="msg out">
+                <div class="msg-ava" style="background:linear-gradient(135deg,#5C6BC0,#3949AB)">ХО</div>
+                <div><div class="msg-bubble">Да, конечно! Уже подготовил презентацию 📊</div><div class="msg-time">14:25 ✓✓</div></div>
+              </div>
+              <div class="msg in">
+                <div class="msg-ava" style="background:linear-gradient(135deg,#3949AB,#5C6BC0)">АК</div>
+                <div><div class="msg-bubble">Отлично! Не забудь захватить распечатки для студентов</div><div class="msg-time">14:30</div></div>
+              </div>
+              <div class="msg out">
+                <div class="msg-ava" style="background:linear-gradient(135deg,#5C6BC0,#3949AB)">ХО</div>
+                <div><div class="msg-bubble">Хорошо, увидимся завтра! 👋</div><div class="msg-time">14:32 ✓✓</div></div>
+              </div>
+            </div>
+            <div class="chat-input-wrap">
+              <div style="font-size:20px;cursor:pointer">😊</div>
+              <div style="font-size:20px;cursor:pointer">📎</div>
+              <input class="chat-input" type="text" placeholder="Написать сообщение...">
+              <button class="chat-send-btn">➤</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GROUPS -->
+      <div id="app-groups" class="screen">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <div style="font-family:var(--font);font-size:18px;font-weight:800">Группы</div>
+          <button class="btn-sm primary" onclick="showModal('newgroup')">+ Создать группу</button>
+        </div>
+        <div class="channel-card"><div class="channel-ava" style="background:linear-gradient(135deg,#3949AB,#5C6BC0)">КС</div><div><div class="channel-name">КС-21 · Компьютерные системы</div><div class="channel-meta">48 участников · 3 новых сообщения</div></div><div class="channel-btn joined">Открыть</div></div>
+        <div class="channel-card"><div class="channel-ava" style="background:linear-gradient(135deg,#00897B,#26A69A)">МТ</div><div><div class="channel-name">Математика — 2 курс</div><div class="channel-meta">32 участника</div></div><div class="channel-btn joined">Открыть</div></div>
+        <div class="channel-card"><div class="channel-ava" style="background:linear-gradient(135deg,#FF6B35,#FF8E53)">НГ</div><div><div class="channel-name">Научный кружок</div><div class="channel-meta">15 участников</div></div><div class="channel-btn join">Вступить</div></div>
+        <div class="channel-card"><div class="channel-ava" style="background:linear-gradient(135deg,#7B1FA2,#9C27B0)">ДБ</div><div><div class="channel-name">Дебатный клуб</div><div class="channel-meta">27 участников</div></div><div class="channel-btn join">Вступить</div></div>
+      </div>
+
+      <!-- CHANNELS -->
+      <div id="app-channels" class="screen">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <div style="font-family:var(--font);font-size:18px;font-weight:800">Каналы</div>
+          <button class="btn-sm primary" onclick="showModal('newchannel')">+ Создать канал</button>
+        </div>
+        <div class="channel-card"><div class="channel-ava" style="background:linear-gradient(135deg,#1A237E,#3949AB)">📚</div><div><div class="channel-name">Учебный отдел — Официальный</div><div class="channel-meta">4 820 подписчиков · Официальный</div></div><div class="channel-btn joined">Открыт</div></div>
+        <div class="channel-card"><div class="channel-ava" style="background:linear-gradient(135deg,#00897B,#26A69A)">🏃</div><div><div class="channel-name">Спортивный клуб SWLU</div><div class="channel-meta">1 240 подписчиков</div></div><div class="channel-btn joined">Открыт</div></div>
+        <div class="channel-card"><div class="channel-ava" style="background:linear-gradient(135deg,#FF6B35,#FF8E53)">🎨</div><div><div class="channel-name">Творческий центр</div><div class="channel-meta">890 подписчиков</div></div><div class="channel-btn join">Подписаться</div></div>
+        <div class="channel-card"><div class="channel-ava" style="background:linear-gradient(135deg,#F57C00,#FF9800)">📣</div><div><div class="channel-name">Объявления ректората</div><div class="channel-meta">6 100 подписчиков · Официальный</div></div><div class="channel-btn join">Подписаться</div></div>
+      </div>
+
+      <!-- POSTS -->
+      <div id="app-posts" class="screen">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <div style="font-family:var(--font);font-size:18px;font-weight:800">Посты</div>
+          <button class="btn-sm primary" onclick="showModal('newpost')">+ Новый пост</button>
+        </div>
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar" style="background:linear-gradient(135deg,#3949AB,#5C6BC0)">ХО</div>
+            <div><div class="post-author-name">Хуршид Одилов</div><div class="post-meta">Администратор · 1 день назад</div></div>
+            <div class="post-more">···</div>
+          </div>
+          <div class="post-text">Рад сообщить, что платформа UzSWLUCON официально запущена! 🚀 Теперь у нас есть единое пространство для общения, учёбы и развития. Добро пожаловать всем!</div>
+          <div class="post-actions">
+            <div class="post-action liked">❤️ 128</div>
+            <div class="post-action">💬 34</div>
+            <div class="post-action">↗ Поделиться</div>
+          </div>
+        </div>
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar" style="background:linear-gradient(135deg,#FF6B35,#FF8E53)">АК</div>
+            <div><div class="post-author-name">Алишер Каримов</div><div class="post-meta">Преподаватель · 3 дня назад</div></div>
+            <div class="post-more">···</div>
+          </div>
+          <div class="post-image">📸 Фото с конференции</div>
+          <div class="post-text">Вернулся с международной конференции по информационным технологиям. Много новых идей и контактов! Обязательно поделюсь знаниями со студентами 🌍</div>
+          <div class="post-actions">
+            <div class="post-action">👍 56</div>
+            <div class="post-action">💬 12</div>
+            <div class="post-action">↗ Поделиться</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEWS -->
+      <div id="app-news" class="screen">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <div style="font-family:var(--font);font-size:18px;font-weight:800">Новости</div>
+          <button class="btn-sm primary" onclick="showModal('newnews')">+ Добавить новость</button>
+        </div>
+        <div class="news-card">
+          <div class="news-img" style="background:linear-gradient(135deg,#1A237E,#3949AB)"></div>
+          <div class="news-body">
+            <div class="news-cat">Официально</div>
+            <div class="news-title">SWLU вошёл в топ-10 лучших университетов Узбекистана по версии рейтинга 2026</div>
+            <div class="news-excerpt">По итогам ежегодного национального рейтинга, наш университет поднялся на 4 позиции и занял 7-е место среди более чем 100 вузов страны...</div>
+            <div class="news-footer"><span>📅 14 апреля 2026</span><span>👁 2 340 просмотров</span><span>💬 18 комментариев</span></div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img" style="background:linear-gradient(135deg,#00897B,#26A69A)"></div>
+          <div class="news-body">
+            <div class="news-cat">Мероприятия</div>
+            <div class="news-title">Открытый день для абитуриентов — 20 апреля 2026</div>
+            <div class="news-excerpt">Приглашаем будущих студентов и их родителей посетить день открытых дверей. Вы познакомитесь с преподавателями, увидите учебные корпуса...</div>
+            <div class="news-footer"><span>📅 12 апреля 2026</span><span>👁 1 890 просмотров</span><span>💬 7 комментариев</span></div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img" style="background:linear-gradient(135deg,#FF6B35,#FF8E53)"></div>
+          <div class="news-body">
+            <div class="news-cat">Наука</div>
+            <div class="news-title">Студенты SWLU разработали мобильное приложение для мониторинга экологии</div>
+            <div class="news-excerpt">Команда студентов факультета информационных технологий представила приложение EcoTrack, которое позволяет в реальном времени отслеживать...</div>
+            <div class="news-footer"><span>📅 10 апреля 2026</span><span>👁 1 120 просмотров</span><span>💬 24 комментария</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION — GRADES -->
+      <div id="app-edu" class="screen">
+        <div class="edu-tabs">
+          <div class="edu-tab active" onclick="eduTab('grades',this)">📊 Успеваемость</div>
+          <div class="edu-tab" onclick="eduTab('attendance',this)">📅 Посещаемость</div>
+          <div class="edu-tab" onclick="eduTab('tasks',this)">📋 Задания</div>
+        </div>
+        <div id="edu-grades">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div><div style="font-family:var(--font);font-size:18px;font-weight:800">Успеваемость</div><div style="font-size:13px;color:var(--text3)">Семестр 2 · 2025-2026 учебный год</div></div>
+            <button class="btn-sm primary" onclick="showModal('addgrade')">+ Добавить оценку</button>
+          </div>
+          <div class="grades-table">
+            <table>
+              <thead><tr><th>Предмет</th><th>Тип работы</th><th>Дата</th><th>Оценка</th><th>Комментарий</th></tr></thead>
+              <tbody>
+                <tr><td>Математический анализ</td><td>Экзамен</td><td>10 апр</td><td><span class="grade-pill grade-5">5</span></td><td>Отличная работа!</td></tr>
+                <tr><td>Программирование на Python</td><td>Лаб. работа</td><td>8 апр</td><td><span class="grade-pill grade-4">4</span></td><td>Небольшие ошибки в логике</td></tr>
+                <tr><td>История Узбекистана</td><td>Тест</td><td>5 апр</td><td><span class="grade-pill grade-5">5</span></td><td>—</td></tr>
+                <tr><td>Английский язык</td><td>Контрольная</td><td>3 апр</td><td><span class="grade-pill grade-4">4</span></td><td>Хорошее произношение</td></tr>
+                <tr><td>Физика</td><td>Лаб. работа</td><td>1 апр</td><td><span class="grade-pill grade-3">3</span></td><td>Нужно доделать выводы</td></tr>
+                <tr><td>Дискретная математика</td><td>Экзамен</td><td>28 мар</td><td><span class="grade-pill grade-5">5</span></td><td>Блестящий результат!</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="edu-attendance" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div><div style="font-family:var(--font);font-size:18px;font-weight:800">Посещаемость</div><div style="font-size:13px;color:var(--text3)">Апрель 2026</div></div>
+            <button class="btn-sm primary" onclick="showModal('addattend')">+ Добавить данные</button>
+          </div>
+          <div class="attendance-item"><div class="att-bar-wrap"><div class="att-subject">Математический анализ</div><div class="att-bar-bg"><div class="att-bar-fill" style="width:95%;background:var(--green)"></div></div></div><div class="att-pct" style="color:var(--green)">95%</div></div>
+          <div class="attendance-item"><div class="att-bar-wrap"><div class="att-subject">Программирование на Python</div><div class="att-bar-bg"><div class="att-bar-fill" style="width:88%;background:var(--green)"></div></div></div><div class="att-pct" style="color:var(--green)">88%</div></div>
+          <div class="attendance-item"><div class="att-bar-wrap"><div class="att-subject">История Узбекистана</div><div class="att-bar-bg"><div class="att-bar-fill" style="width:100%;background:var(--blue)"></div></div></div><div class="att-pct" style="color:var(--blue)">100%</div></div>
+          <div class="attendance-item"><div class="att-bar-wrap"><div class="att-subject">Английский язык</div><div class="att-bar-bg"><div class="att-bar-fill" style="width:75%;background:var(--amber)"></div></div></div><div class="att-pct" style="color:var(--amber)">75%</div></div>
+          <div class="attendance-item"><div class="att-bar-wrap"><div class="att-subject">Физика</div><div class="att-bar-bg"><div class="att-bar-fill" style="width:60%;background:var(--red)"></div></div></div><div class="att-pct" style="color:var(--red)">60%</div></div>
+          <div class="attendance-item"><div class="att-bar-wrap"><div class="att-subject">Дискретная математика</div><div class="att-bar-bg"><div class="att-bar-fill" style="width:92%;background:var(--green)"></div></div></div><div class="att-pct" style="color:var(--green)">92%</div></div>
+        </div>
+        <div id="edu-tasks" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div style="font-family:var(--font);font-size:18px;font-weight:800">Задания</div>
+            <button class="btn-sm primary" onclick="showModal('newtask')">+ Добавить задание</button>
+          </div>
+          <div class="task-card">
+            <div class="task-header"><div><div class="task-subject">Программирование на Python</div><div class="task-title">Лабораторная работа №4: Алгоритмы сортировки</div><div class="task-deadline">⏰ Срок: Сегодня, 23:59</div></div><span class="task-status pending">Ожидается</span></div>
+            <div class="task-desc">Реализовать алгоритмы пузырьковой сортировки, быстрой сортировки и сортировки слиянием. Сравнить их производительность на массивах разного размера.</div>
+            <div style="display:flex;gap:8px"><button class="btn-sm primary" onclick="showModal('sendtask')">📎 Отправить ответ</button><button class="btn-sm ghost">👁 Просмотреть</button></div>
+          </div>
+          <div class="task-card">
+            <div class="task-header"><div><div class="task-subject">Математический анализ</div><div class="task-title">Контрольная работа: Интегралы</div><div class="task-deadline">⏰ Срок: 20 апреля, 10:00</div></div><span class="task-status new">Новое</span></div>
+            <div class="task-desc">Решить 10 задач на вычисление определённых и неопределённых интегралов. Показать все шаги решения.</div>
+            <div style="display:flex;gap:8px"><button class="btn-sm primary" onclick="showModal('sendtask')">📎 Отправить ответ</button></div>
+          </div>
+          <div class="task-card">
+            <div class="task-header"><div><div class="task-subject">История Узбекистана</div><div class="task-title">Реферат: Эпоха Амира Тимура</div><div class="task-deadline">⏰ Срок: 25 апреля, 12:00</div></div><span class="task-status done">Сдано</span></div>
+            <div class="task-desc">Написать реферат объёмом 15-20 страниц на тему влияния Амира Тимура на развитие науки и культуры.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE (from sidebar) -->
+      <div id="app-attendance" class="screen">
+        <div class="edu-tabs">
+          <div class="edu-tab" onclick="nav('edu',null);eduTab('grades',document.querySelectorAll('.edu-tab')[0])">📊 Успеваемость</div>
+          <div class="edu-tab active">📅 Посещаемость</div>
+          <div class="edu-tab" onclick="nav('tasks',null)">📋 Задания</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <div><div style="font-family:var(--font);font-size:18px;font-weight:800">Посещаемость</div></div>
+          <button class="btn-sm primary" onclick="showModal('addattend')">+ Добавить данные</button>
+        </div>
+        <div class="attendance-item"><div class="att-bar-wrap"><div class="att-subject">Математический анализ</div><div class="att-bar-bg"><div class="att-bar-fill" style="width:95%;background:var(--green)"></div></div></div><div class="att-pct" style="color:var(--green)">95%</div></div>
+        <div class="attendance-item"><div class="att-bar-wrap"><div class="att-subject">Программирование на Python</div><div class="att-bar-bg"><div class="att-bar-fill" style="width:88%;background:var(--green)"></div></div></div><div class="att-pct" style="color:var(--green)">88%</div></div>
+        <div class="attendance-item"><div class="att-bar-wrap"><div class="att-subject">Физика</div><div class="att-bar-bg"><div class="att-bar-fill" style="width:60%;background:var(--red)"></div></div></div><div class="att-pct" style="color:var(--red)">60%</div></div>
+      </div>
+
+      <!-- TASKS (from sidebar) -->
+      <div id="app-tasks" class="screen">
+        <div class="edu-tabs">
+          <div class="edu-tab" onclick="nav('edu',null)">📊 Успеваемость</div>
+          <div class="edu-tab" onclick="nav('attendance',null)">📅 Посещаемость</div>
+          <div class="edu-tab active">📋 Задания</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <div style="font-family:var(--font);font-size:18px;font-weight:800">Задания</div>
+          <button class="btn-sm primary" onclick="showModal('newtask')">+ Новое задание</button>
+        </div>
+        <div class="task-card">
+          <div class="task-header"><div><div class="task-subject">Программирование на Python</div><div class="task-title">Лабораторная работа №4: Алгоритмы сортировки</div><div class="task-deadline">⏰ Срок: Сегодня, 23:59</div></div><span class="task-status pending">Ожидается</span></div>
+          <div class="task-desc">Реализовать алгоритмы пузырьковой и быстрой сортировки.</div>
+          <div style="display:flex;gap:8px"><button class="btn-sm primary" onclick="showModal('sendtask')">📎 Отправить ответ</button></div>
+        </div>
+        <div class="task-card">
+          <div class="task-header"><div><div class="task-subject">Математика</div><div class="task-title">Контрольная работа: Интегралы</div><div class="task-deadline">⏰ Срок: 20 апреля</div></div><span class="task-status new">Новое</span></div>
+          <div class="task-desc">Решить 10 задач на вычисление интегралов.</div>
+          <div style="display:flex;gap:8px"><button class="btn-sm primary" onclick="showModal('sendtask')">📎 Отправить ответ</button></div>
+        </div>
+      </div>
+
+      <!-- ANONYMOUS -->
+      <div id="app-anon" class="screen">
+        <div class="anon-header">
+          <div class="anon-title">🎭 Анонимные публикации</div>
+          <div class="anon-sub">Ваша личность скрыта. Публикации видны всем, но автор не указывается.</div>
+        </div>
+        <div class="create-post" style="margin-bottom:14px">
+          <div class="user-avatar" style="background:#1A1A2E;width:38px;height:38px;font-size:18px">🎭</div>
+          <div style="flex:1">
+            <textarea class="create-post-input" placeholder="Напишите анонимный пост..."></textarea>
+            <div class="create-post-actions">
+              <button class="btn-sm primary" style="background:var(--text)">Опубликовать анонимно</button>
+            </div>
+          </div>
+        </div>
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar" style="background:#1A1A2E;font-size:18px">🎭</div>
+            <div><div class="post-author-name">Аноним <span class="anon-badge">АНОНИМНО</span></div><div class="post-meta">2 часа назад</div></div>
+          </div>
+          <div class="post-text">Когда наконец починят wi-fi в корпусе B? Уже третью неделю не работает нормально. Это влияет на учёбу!</div>
+          <div class="post-actions"><div class="post-action">👍 42</div><div class="post-action">💬 23</div></div>
+        </div>
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar" style="background:#1A1A2E;font-size:18px">🎭</div>
+            <div><div class="post-author-name">Аноним <span class="anon-badge">АНОНИМНО</span></div><div class="post-meta">1 день назад</div></div>
+          </div>
+          <div class="post-text">Предлагаю сделать больше пространств для отдыха между парами. Студентам нужно место где можно расслабиться 🛋️</div>
+          <div class="post-actions"><div class="post-action liked">❤️ 87</div><div class="post-action">💬 31</div></div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div id="app-profile" class="screen">
+        <div class="profile-header">
+          <div class="profile-ava">ХО</div>
+          <div style="flex:1">
+            <div class="profile-name">Хуршид Одилов</div>
+            <div class="profile-role">Администратор · UzSWLUCON</div>
+            <div class="profile-bio">Разработчик платформы. Увлекаюсь технологиями и образованием.</div>
+            <div class="profile-stats">
+              <div class="profile-stat"><div class="profile-stat-n">24</div><div class="profile-stat-l">Постов</div></div>
+              <div class="profile-stat"><div class="profile-stat-n">148</div><div class="profile-stat-l">Подписчиков</div></div>
+              <div class="profile-stat"><div class="profile-stat-n">67</div><div class="profile-stat-l">Подписок</div></div>
+            </div>
+          </div>
+          <button class="profile-edit-btn" onclick="showModal('editprofile')">✏️ Редактировать</button>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">Личная информация</div>
+          <div class="info-row"><div class="info-label">ФИО</div><div class="info-value">Одилов Хуршид</div></div>
+          <div class="info-row"><div class="info-label">Телефон</div><div class="info-value">+998 97 462 02 08</div></div>
+          <div class="info-row"><div class="info-label">Email</div><div class="info-value">odilovvxurshid@gmail.com</div></div>
+          <div class="info-row"><div class="info-label">Роль</div><div class="info-value"><span style="background:var(--blue-lt);color:var(--blue);padding:2px 10px;border-radius:5px;font-size:12px;font-weight:700">Администратор</span></div></div>
+          <div class="info-row"><div class="info-label">Hemis ID</div><div class="info-value">—</div></div>
+          <div class="info-row"><div class="info-label">Паспортные данные</div><div class="info-value" style="color:var(--text4)">Не заполнено</div></div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">Управление доступами</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span style="padding:5px 12px;border-radius:6px;background:var(--green-lt);color:var(--green);font-size:12px;font-weight:700">✓ Добавление постов</span>
+            <span style="padding:5px 12px;border-radius:6px;background:var(--green-lt);color:var(--green);font-size:12px;font-weight:700">✓ Добавление новостей</span>
+            <span style="padding:5px 12px;border-radius:6px;background:var(--green-lt);color:var(--green);font-size:12px;font-weight:700">✓ Создание групп</span>
+            <span style="padding:5px 12px;border-radius:6px;background:var(--green-lt);color:var(--green);font-size:12px;font-weight:700">✓ Создание каналов</span>
+            <span style="padding:5px 12px;border-radius:6px;background:var(--green-lt);color:var(--green);font-size:12px;font-weight:700">✓ Выставление оценок</span>
+            <span style="padding:5px 12px;border-radius:6px;background:var(--green-lt);color:var(--green);font-size:12px;font-weight:700">✓ Управление доступами</span>
+            <span style="padding:5px 12px;border-radius:6px;background:var(--green-lt);color:var(--green);font-size:12px;font-weight:700">✓ Изменение данных</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPPORT -->
+      <div id="app-support" class="screen">
+        <div style="max-width:600px">
+          <div class="info-card">
+            <div class="info-card-title">💌 Написать администраторам</div>
+            <div style="font-size:13px;color:var(--text3);margin-bottom:20px">Есть вопрос, жалоба или предложение? Мы отвечаем в течение 24 часов.</div>
+            <div class="form-group"><label class="form-label">Тема обращения</label><input class="form-input" type="text" placeholder="Опишите тему кратко"></div>
+            <div class="form-group"><label class="form-label">Тип</label>
+              <select class="form-input">
+                <option>Вопрос</option>
+                <option>Жалоба</option>
+                <option>Предложение</option>
+                <option>Техническая проблема</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Сообщение</label><textarea class="form-input" rows="5" placeholder="Подробно опишите ваш вопрос или проблему..."></textarea></div>
+            <button class="btn-primary" style="width:auto;padding:12px 32px">Отправить обращение</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ MODALS ══ -->
+<div id="modal-forgot" class="modal-overlay">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('forgot')">✕</span>
+    <div class="modal-title">Восстановление пароля</div>
+    <div class="modal-sub">Введите email или номер телефона — отправим ссылку для сброса.</div>
+    <div class="form-group"><label class="form-label">Email или номер телефона</label><input class="form-input" type="text" placeholder="+998 XX XXX XX XX"></div>
+    <button class="btn-primary">Отправить ссылку</button>
+  </div>
+</div>
+
+<div id="modal-newpost" class="modal-overlay">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('newpost')">✕</span>
+    <div class="modal-title">Новый пост</div>
+    <div class="modal-sub">Пост будет опубликован от вашего имени.</div>
+    <div class="form-group"><textarea class="form-input" rows="4" placeholder="Что хотите рассказать?"></textarea></div>
+    <div style="display:flex;gap:8px;margin-bottom:16px"><button class="btn-sm ghost">🖼 Фото</button><button class="btn-sm ghost">🎥 Видео</button></div>
+    <button class="btn-primary">Опубликовать</button>
+  </div>
+</div>
+
+<div id="modal-newchat" class="modal-overlay">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('newchat')">✕</span>
+    <div class="modal-title">Новый чат</div>
+    <div class="modal-sub">Найдите пользователя по имени, номеру телефона или Hemis ID.</div>
+    <div class="form-group"><input class="form-input" type="text" placeholder="Поиск: имя, +998..., Hemis ID"></div>
+    <div style="padding:12px 0;border-top:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer">
+        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#00897B,#26A69A);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff">МУ</div>
+        <div><div style="font-weight:700;font-size:13px">Малика Усманова</div><div style="font-size:11px;color:var(--text4)">Студент · +998 90 123 45 67</div></div>
+        <button class="btn-sm primary" style="margin-left:auto">Написать</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-sendtask" class="modal-overlay">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('sendtask')">✕</span>
+    <div class="modal-title">Отправить ответ</div>
+    <div class="modal-sub">Лабораторная работа №4: Алгоритмы сортировки</div>
+    <div class="form-group"><label class="form-label">Текстовый ответ</label><textarea class="form-input" rows="3" placeholder="Напишите ответ..."></textarea></div>
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+      <button class="btn-sm ghost">📎 Прикрепить файл</button>
+      <button class="btn-sm ghost">🖼 Фотография</button>
+    </div>
+    <button class="btn-primary">Отправить</button>
+  </div>
+</div>
+
+<div id="modal-editprofile" class="modal-overlay">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('editprofile')">✕</span>
+    <div class="modal-title">Редактировать профиль</div>
+    <div class="form-group"><label class="form-label">ФИО</label><input class="form-input" type="text" value="Одилов Хуршид"></div>
+    <div class="form-group"><label class="form-label">Статус / Должность</label><input class="form-input" type="text" value="Администратор"></div>
+    <div class="form-group"><label class="form-label">Био</label><textarea class="form-input" rows="2">Разработчик платформы. Увлекаюсь технологиями и образованием.</textarea></div>
+    <div class="form-group"><label class="form-label">Hemis ID (необязательно)</label><input class="form-input" type="text" placeholder="Hemis ID"></div>
+    <button class="btn-primary">Сохранить изменения</button>
+  </div>
+</div>
+
+<div id="modal-notif" class="modal-overlay">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('notif')">✕</span>
+    <div class="modal-title">Уведомления</div>
+    <div style="margin-top:8px">
+      <div style="padding:12px 0;border-bottom:1px solid var(--border);display:flex;gap:10px">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3949AB,#5C6BC0);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex-shrink:0">АК</div>
+        <div><div style="font-size:13px;color:var(--text)"><b>Алишер Каримов</b> прокомментировал ваш пост</div><div style="font-size:11px;color:var(--text4);margin-top:2px">10 минут назад</div></div>
+      </div>
+      <div style="padding:12px 0;border-bottom:1px solid var(--border);display:flex;gap:10px">
+        <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#FF6B35,#FF8E53);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📋</div>
+        <div><div style="font-size:13px;color:var(--text)">Новое задание: <b>Лаб. работа №4</b></div><div style="font-size:11px;color:var(--red);margin-top:2px">Срок: сегодня, 23:59</div></div>
+      </div>
+      <div style="padding:12px 0;display:flex;gap:10px">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#00897B,#26A69A);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex-shrink:0">МУ</div>
+        <div><div style="font-size:13px;color:var(--text)"><b>Малика Усманова</b> отправила сообщение</div><div style="font-size:11px;color:var(--text4);margin-top:2px">1 час назад</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-newgroup" class="modal-overlay">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('newgroup')">✕</span>
+    <div class="modal-title">Создать группу</div>
+    <div class="form-group"><label class="form-label">Название группы</label><input class="form-input" type="text" placeholder="Например: КС-21 Информатика"></div>
+    <div class="form-group"><label class="form-label">Описание</label><input class="form-input" type="text" placeholder="Краткое описание группы"></div>
+    <div class="form-group"><label class="form-label">Добавить участников</label><input class="form-input" type="text" placeholder="Поиск по имени или Hemis ID"></div>
+    <button class="btn-primary">Создать группу</button>
+  </div>
+</div>
+
+<div id="modal-newchannel" class="modal-overlay">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('newchannel')">✕</span>
+    <div class="modal-title">Создать канал</div>
+    <div class="form-group"><label class="form-label">Название канала</label><input class="form-input" type="text" placeholder="Например: Объявления кафедры IT"></div>
+    <div class="form-group"><label class="form-label">Описание</label><input class="form-input" type="text" placeholder="О чём этот канал?"></div>
+    <div class="form-group"><label class="form-label">Тип</label>
+      <select class="form-input"><option>Открытый</option><option>Закрытый (по приглашению)</option></select>
+    </div>
+    <button class="btn-primary">Создать канал</button>
+  </div>
+</div>
+
+<div id="modal-newnews" class="modal-overlay">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('newnews')">✕</span>
+    <div class="modal-title">Добавить новость</div>
+    <div class="form-group"><label class="form-label">Заголовок</label><input class="form-input" type="text" placeholder="Заголовок новости"></div>
+    <div class="form-group"><label class="form-label">Категория</label>
+      <select class="form-input"><option>Официально</option><option>Мероприятия</option><option>Наука</option><option>Спорт</option></select>
+    </div>
+    <div class="form-group"><label class="form-label">Текст</label><textarea class="form-input" rows="4" placeholder="Содержание новости..."></textarea></div>
+    <div style="margin-bottom:16px"><button class="btn-sm ghost">🖼 Добавить обложку</button></div>
+    <button class="btn-primary">Опубликовать</button>
+  </div>
+</div>
+
+<div id="modal-addgrade" class="modal-overlay">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('addgrade')">✕</span>
+    <div class="modal-title">Добавить оценку</div>
+    <div class="form-group"><label class="form-label">Студент</label><input class="form-input" type="text" placeholder="Поиск по имени или Hemis ID"></div>
+    <div class="form-group"><label class="form-label">Предмет</label><input class="form-input" type="text" placeholder="Название предмета"></div>
+    <div class="form-group"><label class="form-label">Тип работы</label>
+      <select class="form-input"><option>Экзамен</option><option>Контрольная</option><option>Лаб. работа</option><option>Тест</option></select>
+    </div>
+    <div class="form-group"><label class="form-label">Оценка</label>
+      <select class="form-input"><option>5 — Отлично</option><option>4 — Хорошо</option><option>3 — Удовлетворительно</option><option>2 — Неудовлетворительно</option></select>
+    </div>
+    <div class="form-group"><label class="form-label">Комментарий (необязательно)</label><input class="form-input" type="text" placeholder="Комментарий преподавателя"></div>
+    <button class="btn-primary">Сохранить оценку</button>
+  </div>
+</div>
+
+<div id="modal-addattend" class="modal-overlay">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('addattend')">✕</span>
+    <div class="modal-title">Добавить посещаемость</div>
+    <div class="form-group"><label class="form-label">Предмет</label><input class="form-input" type="text" placeholder="Название предмета"></div>
+    <div class="form-group"><label class="form-label">Дата</label><input class="form-input" type="date"></div>
+    <div class="form-group"><label class="form-label">Студент</label><input class="form-input" type="text" placeholder="Имя или Hemis ID"></div>
+    <div class="form-group"><label class="form-label">Статус</label>
+      <select class="form-input"><option>Присутствовал</option><option>Отсутствовал</option><option>Опоздал</option><option>Уважительная причина</option></select>
+    </div>
+    <button class="btn-primary">Сохранить</button>
+  </div>
+</div>
+
+<div id="modal-newtask" class="modal-overlay">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('newtask')">✕</span>
+    <div class="modal-title">Новое задание</div>
+    <div class="form-group"><label class="form-label">Предмет</label><input class="form-input" type="text" placeholder="Название предмета"></div>
+    <div class="form-group"><label class="form-label">Название задания</label><input class="form-input" type="text" placeholder="Например: Лаб. работа №5"></div>
+    <div class="form-group"><label class="form-label">Описание</label><textarea class="form-input" rows="3" placeholder="Подробное описание задания..."></textarea></div>
+    <div class="form-group"><label class="form-label">Срок сдачи</label><input class="form-input" type="datetime-local"></div>
+    <div style="margin-bottom:16px"><button class="btn-sm ghost">📎 Прикрепить файл</button></div>
+    <button class="btn-primary">Опубликовать задание</button>
+  </div>
+</div>
+
+<script>
+function goToApp() {
+  document.getElementById('screen-auth').style.display = 'none';
+  document.getElementById('screen-app').style.display = 'flex';
+}
+function logout() {
+  document.getElementById('screen-app').style.display = 'none';
+  document.getElementById('screen-auth').style.display = 'flex';
+}
+function authTab(type, el) {
+  document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('auth-login').style.display = type==='login'?'block':'none';
+  document.getElementById('auth-register').style.display = type==='register'?'block':'none';
+}
+const screenMap = {
+  feed:'app-feed', chats:'app-chats', groups:'app-groups', channels:'app-channels',
+  posts:'app-posts', news:'app-news', edu:'app-edu', attendance:'app-attendance',
+  tasks:'app-tasks', anon:'app-anon', profile:'app-profile', support:'app-support',
+};
+const titleMap = {
+  feed:'Лента', chats:'Личные чаты', groups:'Группы', channels:'Каналы',
+  posts:'Посты', news:'Новости', edu:'Образование', attendance:'Посещаемость',
+  tasks:'Задания', anon:'Анонимно', profile:'Профиль', support:'Написать нам',
+};
+function nav(name, el) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const target = document.getElementById(screenMap[name]);
+  if(target) target.classList.add('active');
+  document.getElementById('topbar-title').textContent = titleMap[name] || name;
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  if(el) el.classList.add('active');
+  else {
+    document.querySelectorAll('.nav-item').forEach(i=>{
+      if(i.textContent.trim().toLowerCase().includes(titleMap[name]?.toLowerCase().slice(0,5))) i.classList.add('active');
+    });
+  }
+}
+function eduTab(type, el) {
+  document.querySelectorAll('.edu-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ['grades','attendance','tasks'].forEach(t=>{
+    const el2 = document.getElementById('edu-'+t);
+    if(el2) el2.style.display = t===type?'block':'none';
+  });
+}
+function showModal(id) {
+  document.getElementById('modal-'+id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById('modal-'+id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click', e=>{ if(e.target===o) o.classList.remove('open'); });
+});
+</script>
+</body>
+</html>
